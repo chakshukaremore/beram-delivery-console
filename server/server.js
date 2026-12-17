@@ -6,6 +6,7 @@ const cors = require("cors");
 const mongoose = require("mongoose");
 const authRoutes = require("./routes/authRoutes");
 const orderRoutes = require("./routes/orderRoutes");
+const riderRoutes = require("./routes/riderRoutes");
 const startAutoCancelJob = require("./jobs/autoCancelOrders");
 const startRiderSimulation = require("./jobs/riderSimulation");
 
@@ -19,7 +20,7 @@ app.use(express.json());
 // API Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/orders", orderRoutes);
-
+app.use("/api/riders", riderRoutes);
 
 // Backend health check
 app.get("/", (req, res) => {
